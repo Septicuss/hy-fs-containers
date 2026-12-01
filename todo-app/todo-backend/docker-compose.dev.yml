@@ -11,6 +11,9 @@ services:
     depends_on:
       - mongo
       - redis
+    # enable io on service so we can attach to it
+    stdin_open: true
+    tty: true
 
   mongo:
     image: mongo
