@@ -1,0 +1,16 @@
+services:
+
+  frontend:
+    build:
+      context: "./todo-frontend"
+      dockerfile: "dev.Dockerfile"
+
+  nginx:
+    image: nginx:1.29
+    volumes:
+      - "./nginx.dev.conf:/etc/nginx/nginx.conf:ro"
+    ports:
+      - "8080:80"
+    container_name: "reverse-proxy"
+    depends_on:
+      - frontend
