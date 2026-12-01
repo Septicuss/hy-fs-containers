@@ -57,7 +57,7 @@ singleRouter.put('/', async (req, res) => {
 	existing.done = updated.done
 
 	await existing.save()
-	res.sendStatus(200)
+	res.send(existing)
 });
 
 router.use('/:id', findByIdMiddleware, singleRouter)
