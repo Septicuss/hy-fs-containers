@@ -1,6 +1,6 @@
 services:
 
-  frontend:
+  app:
     image: todo-front
     build:
       context: "./todo-frontend"
